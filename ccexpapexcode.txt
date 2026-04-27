@@ -26,3 +26,190 @@ calc.add(200, 5);
 calc.subtract(2890, 509); 
 calc.multiply(1019, 51); 
 calc.divide(13030, 5);
+
+
+
+============================================================
+EXPERIMENT 1: AMAZON EC2 WEB SERVER
+============================================================
+
+OBJECTIVE: 
+Creating a Linux EC2 instance for website development on AWS using the free tier.
+
+
+STEP 1: LAUNCH THE SERVER
+------------------------------------------------------------
+* Log in to AWS and search for EC2 to open the EC2 Dashboard.
+* Click the orange "Launch Instance" button.
+* Name: Type web-dev-server.
+* OS/AMI: Select Ubuntu (ensure it says "Free tier eligible", versions 22.04 or 24.04).
+* Instance Type: Select t3.micro (or t2.micro).
+* Key Pair: Click "Create new key pair". Name it cclab-key. Choose RSA and .pem. Click Create (the file will download).
+* Network: Check the boxes for Allow SSH traffic (from Anywhere 0.0.0.0/0) and Allow HTTP traffic from the internet. Ensure Auto-assign Public IP is enabled.
+* Click the orange Launch Instance button.
+
+
+STEP 2: CONNECT VIA POWERSHELL
+------------------------------------------------------------
+* Go back to the EC2 Dashboard -> Instances. 
+* Wait for the Instance State to say "Running" and copy the Public IPv4 address.
+* Open Windows PowerShell.
+* Navigate to your key: Type [ cd Downloads ] (or the folder path where your .pem file is saved) and press Enter.
+* Connect: Type [ ssh -i "cclab-key.pem" ubuntu@<your-public-ip> ] and press Enter. Type yes when prompted.
+
+
+STEP 3: INSTALL NGINX WEB SERVER
+------------------------------------------------------------
+* Inside the server, paste these exactly and press Enter after each:
+  sudo apt update -y 
+  sudo apt install -y nginx 
+  sudo systemctl start nginx 
+  sudo systemctl enable nginx 
+
+
+STEP 4: VERIFY
+------------------------------------------------------------
+* Open Chrome/Edge. Paste your Public IPv4 address into the URL bar and press Enter. 
+* You will see the "Welcome to nginx!" page.
+
+
+
+============================================================
+EXPERIMENT 2: GOOGLE APP ENGINE DEPLOYMENT
+============================================================
+
+OBJECTIVE: 
+Running the python program on google cloud.
+
+
+STEP 1: GOOGLE CLOUD SETUP
+------------------------------------------------------------
+* Go to console.cloud.google.com. Click the top-left menu -> Cloud overview -> Dashboard.
+* Click the project dropdown at the top -> NEW PROJECT. Name it cclab-ga-project and click Create. Select the project once it is ready.
+* Search for App Engine Admin API in the top search bar. Click it and press the blue ENABLE button.
+
+
+STEP 2: GITHUB SETUP
+------------------------------------------------------------
+* Go to github.com and create a New public repository named cc-lab-app. Check "Add a README file".
+* Click Add file -> Create new file. Name it program.py.
+* Type your code: print("Hello from Google App Engine!"). Commit the changes.
+* Click the green <> Code button and copy the HTTPS clone URL.
+
+
+STEP 3: CLOUD SHELL EXECUTION
+------------------------------------------------------------
+* Back in Google Cloud, click the Activate Cloud Shell icon (>_) at the top right.
+* Type [ git clone <paste-your-github-url> ] and press Enter.
+* Type [ cd cc-lab-app ] and press Enter.
+* Type [ python3 program.py ] and press Enter to see your output text.
+
+
+
+============================================================
+EXPERIMENT 3: SALESFORCE APEX CALCULATOR
+============================================================
+
+OBJECTIVE: 
+Creating a calculator application in salesforce.com using Apex programming language.
+
+
+STEP 1: DEVELOPER CONSOLE SETUP
+------------------------------------------------------------
+* Log in to login.salesforce.com (create a free developer account first if needed at developer.salesforce.com/signup).
+* Click the top-right Gear icon (Setup) -> Developer Console.
+
+
+STEP 2: WRITE THE APEX CLASS
+------------------------------------------------------------
+* In the Developer Console, click File -> New -> Apex Class.
+* Name it Calculator and click OK.
+* Paste the exact code block defining the add, subtract, multiply, and divide methods.
+* Press Ctrl + S to save. Wait for the yellow asterisk * to disappear from the tab.
+
+
+STEP 3: EXECUTE AND VERIFY
+------------------------------------------------------------
+* Click Debug -> Open Execute Anonymous Window.
+* Type:
+  Calculator calc = new Calculator(); 
+  calc.add(10, 5); 
+  calc.subtract(10, 5); 
+  calc.multiply(10, 5); 
+  calc.divide(10, 5); 
+
+* Check the Open Log box at the bottom right, then click Execute.
+* In the new log tab, check the Debug Only box at the bottom to reveal your clean mathematical answers (15, 5, 50, 2).
+
+
+
+============================================================
+EXPERIMENT 4: SALESFORCE LIBRARY MANAGEMENT SYSTEM
+============================================================
+
+OBJECTIVE: 
+Design and develop custom application (library management system) using Salesforce cloud.
+
+
+STEP 1: CREATE OBJECTS (TABLES)
+------------------------------------------------------------
+* Click the Gear icon -> Setup.
+* Click the Object Manager tab -> Create -> Custom Object.
+* Label: book, Plural Label: books, Object Name: book. Save.
+* Repeat: Create another Custom Object. Label: studentA, Plural Label: studentAs, Object Name: studentA. Save.
+
+
+STEP 2: ADD FIELDS
+------------------------------------------------------------
+* While looking at the studentA object, click Fields & Relationships on the left menu.
+* Click New. Data Type: Text. Next.
+* Field Label: classdiv, Length: 10. Click Next, Next, Save.
+
+
+STEP 3: CREATE TABS
+------------------------------------------------------------
+* In the left "Quick Find" search box, type Tabs and click it.
+* Under Custom Object Tabs, click New.
+* Select Object: book. Tab Style: Pick an icon. Next, Next, Save.
+* Repeat the exact same process to make a tab for studentA.
+
+
+STEP 4: BUILD THE APPLICATION
+------------------------------------------------------------
+* Search for App Manager in the Quick Find box. Click New Lightning App.
+* App Name: library management system. Click Next twice.
+* Navigation Items: Move books and studentAs from the left box to the Selected Items box on the right. Click Next.
+* User Profiles: Select System Administrator and move it to the selected box. Save & Finish.
+
+
+STEP 5: ADD DATA TO THE APP
+------------------------------------------------------------
+* Click the 9-dot App Launcher (top left). Search for library management system and open it.
+* Click the books tab. Click New.
+* Fill in details: book Name: cloud, author name: varpe. Save to view the generated record. 
+  (For personalization, you can test creating a studentA record for Pandey Gaurav, Roll 06, TE-B).
+
+
+
+============================================================
+EXPERIMENT 5: SAAS CLOUD OVER LAN (ARCHITECTURE OUTLINE)
+============================================================
+
+OBJECTIVE: 
+Write your own code for cloud control using open source Technologies to implement with HDFC. Implement the basic operations may be like to divide the file in segment/blocks and upload/download file on from Cloud in encrypted form.
+
+
+ARCHITECTURE SETUP: 
+Use Ubuntu Server running on the lab machines.
+
+STORAGE CONFIGURATION: 
+Implement Hadoop Distributed File System (HDFS) to distribute stored file segments across nodes.
+
+CONTROLLER DEVELOPMENT: 
+Build a Flask-based web application (Python) to act as the central API for file handling.
+
+ENCRYPTION IMPLEMENTATION: 
+Integrate the AES (Advanced Encryption Standard) library. Ensure data is encrypted before leaving the user's machine.
+
+FILE WORKFLOW: 
+Program the logic to split files into smaller, encrypted chunks for upload efficiency, and use metadata management to track the segments.
