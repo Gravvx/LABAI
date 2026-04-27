@@ -7517,8 +7517,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Name : Pandey Gaurav</span>
-<span class="c1"># roll no : 06</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Name : Mohan Nagare</span>
+<span class="c1"># roll no : 03</span>
 <span class="c1"># Div : TE - B</span>
 </pre></div>
 </div>
@@ -7562,7 +7562,7 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">nltk</span>
@@ -7577,58 +7577,95 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Defining the conversational rules using Regular Expressions (Regex)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(hi|hello|hey|namaste)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"Hello! Welcome to the official virtual assistant for ISBM College of Engineering, Pune. How can I assist you today?"</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"Hello! Welcome to the official virtual assistant for ISBM </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"College of Engineering, Pune. How can I assist you today?"</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(your name|who are you)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"I am the ISBM COE Smart Bot. I can help you with information regarding courses, admissions, fees, placements, and campus facilities."</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"I am the ISBM COE Smart Bot. I can help you with information </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"regarding courses, admissions, fees, placements, and campus </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"facilities."</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(location|located|address|where is|campus)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"ISBM College of Engineering is located at Survey No. 44/1, 44/1/2, Nande Village, Pashan Sus Road, Pune - 412115, Maharashtra."</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"ISBM College of Engineering is located at Survey No. 44/1, </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"44/1/2, Nande Village, Pashan Sus Road, Pune - 412115, </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"Maharashtra."</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(courses|branches|programs|degrees)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"We offer the following UG programs:</span><span class="se">\n</span><span class="s2"> 1. B.E. in Computer Engineering</span><span class="se">\n</span><span class="s2"> 2. B.E. in Artificial Intelligence &amp; Machine Learning</span><span class="se">\n</span><span class="s2"> 3. B.E. in Artificial Intelligence &amp; Data Science</span><span class="se">\n</span><span class="s2"> 4. B.E. in Electronics &amp; Telecommunication</span><span class="se">\n</span><span class="s2"> 5. B.E. in Mechanical Engineering</span><span class="se">\n</span><span class="s2">Which course are you interested in?"</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"We offer the following UG programs:</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" 1. B.E. in Computer Engineering</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" 2. B.E. in Artificial Intelligence &amp; Machine Learning</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" 3. B.E. in Artificial Intelligence &amp; Data Science</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" 4. B.E. in Electronics &amp; Telecommunication</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" 5. B.E. in Mechanical Engineering</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"Which course are you interested in?"</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(fee|fees|cost|structure)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"The approximate tuition fee for the B.E. program is around INR 95,000 per year. Please contact the admission desk for exact category-wise breakdowns."</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"The approximate tuition fee for the B.E. program is around </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"INR 95,000 per year. Please contact the admission desk for </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"exact category-wise breakdowns."</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(admission|eligibility|apply|entrance)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"For B.E. Admissions: You need a 10+2 with PCM (Minimum 45</span><span class="si">% a</span><span class="s2">ggregate). Admissions are based on valid JEE Main or MHT-CET scores. You can apply online at www.isbmcoe.org."</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"For B.E. Admissions: You need a 10+2 with PCM (Minimum 45% </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"aggregate). Admissions are based on valid JEE Main or MHT-CET </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"scores. You can apply online at www.isbmcoe.org."</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(placement|package|recruiters|companies)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"ISBM COE has an excellent placement record!</span><span class="se">\n</span><span class="s2"> - Highest Package: Up to INR 21 LPA</span><span class="se">\n</span><span class="s2"> - Average Package: INR 5.5 LPA</span><span class="se">\n</span><span class="s2"> - Top Recruiters: Capgemini, Tech Mahindra, Deloitte, IBM, TCS, Wipro, and Infosys."</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"ISBM COE has an excellent placement record!</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" - Highest Package: Up to INR 21 LPA</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" - Average Package: INR 5.5 LPA</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" - Top Recruiters: Capgemini, Tech Mahindra, Deloitte, </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"   IBM, TCS, Wipro, and Infosys."</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(affiliation|university|naac|approved)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"We are proudly affiliated with Savitribai Phule Pune University (SPPU), approved by AICTE and DTE Mumbai, and accredited by NAAC with a B++ grade."</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"We are proudly affiliated with Savitribai Phule Pune University </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"(SPPU), approved by AICTE and DTE Mumbai, and accredited by </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"NAAC with a B++ grade."</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(hostel|facilities|infrastructure)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"Our campus is surrounded by greenery and mountains! Facilities include:</span><span class="se">\n</span><span class="s2"> - Separate Boys and Girls Hostels</span><span class="se">\n</span><span class="s2"> - Wi-Fi Campus</span><span class="se">\n</span><span class="s2"> - Well-equipped Labs &amp; Library</span><span class="se">\n</span><span class="s2"> - Sports Complex &amp; Cafeteria"</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"Our campus is surrounded by greenery and mountains! </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"Facilities include:</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" - Separate Boys and Girls Hostels</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" - Wi-Fi Campus</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" - Well-equipped Labs &amp; Library</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" - Sports Complex &amp; Cafeteria"</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)(contact|phone|email|website)(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"You can reach our admission helpdesk at:</span><span class="se">\n</span><span class="s2"> Phone: 07410769206</span><span class="se">\n</span><span class="s2"> Email: admissionscoe@isbm.ac.in</span><span class="se">\n</span><span class="s2"> Website: https://www.isbmcoe.org"</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"You can reach our admission helpdesk at:</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" Phone: 07410769206</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" Email: admissionscoe@isbm.ac.in</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" Website: https://www.isbmcoe.org"</span><span class="p">)]</span>
     <span class="p">],</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(bye|goodbye|exit|quit)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"Goodbye! It was great talking to you. Feel free to visit our campus in Nande, Pune for a tour!"</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"Goodbye! It was great talking to you. Feel free to visit </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"our campus in Nande, Pune for a tour!"</span><span class="p">)]</span>
     <span class="p">],</span>
-    <span class="c1"># The Fallback Mechanism (Catches anything that doesn't match above)</span>
+    <span class="c1"># The Fallback Mechanism</span>
     <span class="p">[</span>
         <span class="sa">r</span><span class="s2">"(.*)"</span><span class="p">,</span>
-        <span class="p">[</span><span class="s2">"I didn't quite catch that. To help you better, you can ask me about:</span><span class="se">\n</span><span class="s2"> -&gt; Courses &amp; Branches</span><span class="se">\n</span><span class="s2"> -&gt; Fee Structure</span><span class="se">\n</span><span class="s2"> -&gt; Placement Records</span><span class="se">\n</span><span class="s2"> -&gt; Admissions &amp; Eligibility</span><span class="se">\n</span><span class="s2"> -&gt; Campus Location"</span><span class="p">]</span>
+        <span class="p">[(</span><span class="s2">"I didn't quite catch that. To help you better, you can ask </span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">"me about:</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" -&gt; Courses &amp; Branches</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" -&gt; Fee Structure</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" -&gt; Placement Records</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" -&gt; Admissions &amp; Eligibility</span><span class="se">\n</span><span class="s2">"</span>
+          <span class="s2">" -&gt; Campus Location"</span><span class="p">)]</span>
     <span class="p">]</span>
 <span class="p">]</span>
 </pre></div>
@@ -7641,22 +7678,23 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># The Chatbot Execution Function</span>
-<span class="k">def</span> <span class="nf">start_isbm_bot</span><span class="p">():</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">start_isbm_bot</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"="</span><span class="o">*</span><span class="mi">55</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"   ISBM College of Engineering - Smart Assistant   "</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span><span class="o">*</span><span class="mi">55</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"(Type 'bye' or 'quit' to exit the conversation)</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
     
-    <span class="c1"># Initialize the Chat object with pairs and reflections</span>
+
     <span class="n">chatbot</span> <span class="o">=</span> <span class="n">Chat</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="n">reflections</span><span class="p">)</span>
     
-
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"You: "</span><span class="p">)</span>
+        
+        <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter message: "</span><span class="p">)</span>
+        
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"You: </span><span class="si">{</span><span class="n">user_input</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         
        
         <span class="k">if</span> <span class="n">user_input</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'bye'</span><span class="p">,</span> <span class="s1">'goodbye'</span><span class="p">,</span> <span class="s1">'quit'</span><span class="p">,</span> <span class="s1">'exit'</span><span class="p">]:</span>
@@ -7666,9 +7704,9 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
         
         <span class="n">response</span> <span class="o">=</span> <span class="n">chatbot</span><span class="o">.</span><span class="n">respond</span><span class="p">(</span><span class="n">user_input</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"Bot:"</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">55</span><span class="p">)</span> 
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">55</span><span class="p">)</span>
 
-<span class="c1"># Start the conversation</span>
+
 <span class="n">start_isbm_bot</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -7697,7 +7735,9 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Bot: Hello! Welcome to the official virtual assistant for ISBM College of Engineering, Pune. How can I assist you today?
+<pre>You: hello
+Bot: Hello! Welcome to the official virtual assistant for ISBM 
+College of Engineering, Pune. How can I assist you today?
 -------------------------------------------------------
 </pre>
 </div>
@@ -7708,10 +7748,12 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Bot: ISBM COE has an excellent placement record!
+<pre>You: placement
+Bot: ISBM COE has an excellent placement record!
  - Highest Package: Up to INR 21 LPA
  - Average Package: INR 5.5 LPA
- - Top Recruiters: Capgemini, Tech Mahindra, Deloitte, IBM, TCS, Wipro, and Infosys.
+ - Top Recruiters: Capgemini, Tech Mahindra, Deloitte, 
+   IBM, TCS, Wipro, and Infosys.
 -------------------------------------------------------
 </pre>
 </div>
@@ -7722,7 +7764,10 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Bot: We are proudly affiliated with Savitribai Phule Pune University (SPPU), approved by AICTE and DTE Mumbai, and accredited by NAAC with a B++ grade.
+<pre>You: fees??
+Bot: The approximate tuition fee for the B.E. program is around 
+INR 95,000 per year. Please contact the admission desk for 
+exact category-wise breakdowns.
 -------------------------------------------------------
 </pre>
 </div>
@@ -7733,18 +7778,9 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Bot: The approximate tuition fee for the B.E. program is around INR 95,000 per year. Please contact the admission desk for exact category-wise breakdowns.
--------------------------------------------------------
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Bot: Our campus is surrounded by greenery and mountains! Facilities include:
+<pre>You: what about hostel ??
+Bot: Our campus is surrounded by greenery and mountains! 
+Facilities include:
  - Separate Boys and Girls Hostels
  - Wi-Fi Campus
  - Well-equipped Labs &amp; Library
@@ -7759,13 +7795,24 @@ Requirement already satisfied: colorama in c:\users\gaurav\appdata\roaming\jupyt
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Bot: I didn't quite catch that. To help you better, you can ask me about:
- -&gt; Courses &amp; Branches
- -&gt; Fee Structure
- -&gt; Placement Records
- -&gt; Admissions &amp; Eligibility
- -&gt; Campus Location
+<pre>You: contact
+Bot: You can reach our admission helpdesk at:
+ Phone: 07410769206
+ Email: admissionscoe@isbm.ac.in
+ Website: https://www.isbmcoe.org
 -------------------------------------------------------
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>You: quit
+Bot: Goodbye! It was great talking to you. Feel free to visit 
+our campus in Nande, Pune for a tour!
 </pre>
 </div>
 </div>
