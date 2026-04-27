@@ -1,0 +1,28 @@
+public class Calculator { 
+    public void add(Integer num1, Integer num2) { 
+        Integer result = num1 + num2; 
+        System.debug('Addition Result: ' + result); 
+    } 
+    public void subtract(Integer num1, Integer num2) { 
+        Integer result = num1 - num2; 
+        System.debug('Subtraction Result: ' + result); 
+    } 
+    public void multiply(Integer num1, Integer num2) { 
+        Integer result = num1 * num2; 
+        System.debug('Multiplication Result: ' + result); 
+    } 
+    public void divide(Decimal num1, Decimal num2) { 
+        if (num2 != 0) { 
+            Decimal result = num1 / num2; 
+            System.debug('Division Result: ' + result); 
+        } else { 
+            System.debug('Error: Cannot divide by zero'); 
+        } 
+    } 
+}
+
+Calculator calc = new Calculator(); 
+calc.add(200, 5); 
+calc.subtract(2890, 509); 
+calc.multiply(1019, 51); 
+calc.divide(13030, 5);
